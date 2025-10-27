@@ -1,0 +1,50 @@
+services:
+  db:
+    container_name: e-commerce-fiber-db
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-cumidev}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-cumidev}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: e-commerce-minio
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9090:9090"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    command: server --console-address ":9090" /data
+
+  # api:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: e-commerce-fiber-api
+  #   depends_on:
+  #     - database
+  #   ports:
+  #     - "8080:8080"
+  #   restart: always
+  #   environment:
+  #     - JWT_SECRET=${JWT_SECRET:-super secret}
+  #     - DB_DRIVER=${DB_DRIVER:-postgres}
+  #     - DB_USER=${DB_USER:-postgres}
+  #     - DB_PASSWORD=${DB_PASSWORD:-postgres}
+  #     - DB_NAME=${DB_NAME:-cumidev}
+  #     - DB_PORT=${DB_PORT:-5432}
+  #     - PORT=${PORT:-300}
