@@ -105,6 +105,16 @@ func (h *categoryHandleApi) handleCategorySlug(c *fiber.Ctx) error {
 }
 
 func (h *categoryHandleApi) handleCategoryCreate(c *fiber.Ctx) error {
+	var body category.CreateCategoryRequest
+
+	if err := body.Validate(); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{
+			Error:      true,
+			Messages:   err,
+			StatusCode: fiber.StatusBadRequest,
+		})
+	}
+
 	name := c.FormValue("name")
 
 	file, err := c.FormFile("image_category")
@@ -157,7 +167,15 @@ func (h *categoryHandleApi) handleCategoryCreate(c *fiber.Ctx) error {
 }
 
 func (h *categoryHandleApi) handleCategoryUpdate(c *fiber.Ctx) error {
-	name := c.FormValue("name")
+	var body category.UpdateCategoryRequest
+
+	if err := body.Validate(); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{
+			Error:      true,
+			Messages:   err,
+			StatusCode: fiber.StatusBadRequest,
+		})
+	}
 
 	idStr := c.Params("id")
 	id, err := strconv.Atoi(idStr)
@@ -167,10 +185,6 @@ func (h *categoryHandleApi) handleCategoryUpdate(c *fiber.Ctx) error {
 			Message:    err.Error(),
 			StatusCode: fiber.StatusBadRequest,
 		})
-	}
-
-	updateReq := &category.UpdateCategoryRequest{
-		Name: name,
 	}
 
 	file, err := c.FormFile("file")
@@ -194,13 +208,13 @@ func (h *categoryHandleApi) handleCategoryUpdate(c *fiber.Ctx) error {
 			})
 		}
 
-		updateReq.FilePath = filePath
+		body.FilePath = filePath
 	}
 
 	res, err := h.client.UpdateCategory(c.Context(), &pb.UpdateCategoryRequest{
 		Id:       int64(id),
-		Name:     updateReq.Name,
-		FilePath: updateReq.FilePath,
+		Name:     body.Name,
+		FilePath: body.FilePath,
 	})
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{

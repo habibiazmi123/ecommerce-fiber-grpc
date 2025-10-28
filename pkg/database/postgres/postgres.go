@@ -30,7 +30,10 @@ func NewClient() (*gorm.DB, error) {
 		return nil, fmt.Errorf("Failed error connect to database")
 	}
 
-	err = db.AutoMigrate(&models.Category{})
+	err = db.AutoMigrate(
+		&models.Category{},
+		&models.User{},
+	)
 
 	if err != nil {
 		logger.Error("Connecting database: ", zap.Error(err))

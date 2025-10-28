@@ -6,16 +6,17 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/requestid"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/pb"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/auth"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
 	"google.golang.org/grpc"
 )
 
 type HandlerApi struct {
-	// 	tokenManager auth.TokenManager
-	minio minio.MyMinio
-	// 	auth         pb.AuthServiceClient
-	// 	user         pb.UserServiceClient
-	category pb.CategoryServiceClient
+	tokenManager auth.TokenManager
+	minio        minio.MyMinio
+	auth         pb.AuthServiceClient
+	user         pb.UserServiceClient
+	category     pb.CategoryServiceClient
 	// product      pb.ProductServiceClient
 	// midtrans     pb.MidtransServiceClient
 	// rajaongkir   pb.RajaOngkirServiceClient
@@ -23,9 +24,9 @@ type HandlerApi struct {
 	// slider       pb.SliderServiceClient
 }
 
-func NewHandlerApi(conn *grpc.ClientConn) *HandlerApi {
-	// clientAuth := pb.NewAuthServiceClient(conn)
-	// clientUser := pb.NewUserServiceClient(conn)
+func NewHandlerApi(conn *grpc.ClientConn, token auth.TokenManager) *HandlerApi {
+	clientAuth := pb.NewAuthServiceClient(conn)
+	clientUser := pb.NewUserServiceClient(conn)
 	clientCategory := pb.NewCategoryServiceClient(conn)
 	// clientProduct := pb.NewProductServiceClient(conn)
 	// clientMidtrans := pb.NewMidtransServiceClient(conn)
@@ -36,10 +37,10 @@ func NewHandlerApi(conn *grpc.ClientConn) *HandlerApi {
 	myMinio := minio.NewMyMinio()
 
 	return &HandlerApi{
-		// tokenManager: token,
-		// auth:         clientAuth,
-		// user:         clientUser,
-		category: clientCategory,
+		tokenManager: token,
+		auth:         clientAuth,
+		user:         clientUser,
+		category:     clientCategory,
 		// product:      clientProduct,
 		minio: *myMinio,
 		// midtrans:     clientMidtrans,
@@ -81,8 +82,8 @@ func (h *HandlerApi) Init() *fiber.App {
 }
 
 func (h *HandlerApi) initApi(router *fiber.App) {
-	// NewAuthHandleApi(h.auth, router)
-	// NewUserHandleApi(h.user, router)
+	NewAuthHandleApi(h.auth, router)
+	NewUserHandleApi(h.user, router)
 	NewCategoryHandleApi(h.category, h.minio, router)
 	// NewProductHandleApi(h.product, h.cloudinary, router)
 	// NewMidtransHandleApi(h.midtrans, router)

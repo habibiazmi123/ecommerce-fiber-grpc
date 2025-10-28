@@ -1,6 +1,8 @@
 package validation
 
 import (
+	"reflect"
+
 	"github.com/go-playground/locales/en"
 	ut "github.com/go-playground/universal-translator"
 	"github.com/go-playground/validator/v10"
@@ -19,6 +21,15 @@ type ValidationError struct {
 
 func init() {
 	validate = validator.New()
+
+	validate.RegisterTagNameFunc(func(field reflect.StructField) string {
+		name := field.Tag.Get("form")
+		if name == "" {
+			return field.Name
+		}
+		return name
+	})
+
 	enLocale := en.New()
 	uni := ut.New(enLocale, enLocale)
 	trans, _ = uni.GetTranslator("en")

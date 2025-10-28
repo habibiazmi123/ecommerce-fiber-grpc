@@ -45,7 +45,7 @@ func (h *categoryHandleGrpc) GetCategories(ctx context.Context, req *pb.GetCateg
 }
 
 func (h *categoryHandleGrpc) CreateCategory(ctx context.Context, req *pb.CreateCategoryRequest) (*pb.CategoryResponse, error) {
-	newCategory := &category.CreateCategoryRequest{
+	newCategory := category.CreateCategoryRequest{
 		Name:     req.Name,
 		FilePath: req.FilePath,
 	}
@@ -54,7 +54,7 @@ func (h *categoryHandleGrpc) CreateCategory(ctx context.Context, req *pb.CreateC
 		return nil, status.Errorf(codes.InvalidArgument, "Validation error: %s", err)
 	}
 
-	res, err := h.category.CreateCategory(newCategory)
+	res, err := h.category.CreateCategory(&newCategory)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "Internal error: %s", err.Error())
 	}
@@ -105,7 +105,7 @@ func (h *categoryHandleGrpc) GetCategorySlug(ctx context.Context, req *pb.Catego
 }
 
 func (h *categoryHandleGrpc) UpdateCategory(ctx context.Context, req *pb.UpdateCategoryRequest) (*pb.CategoryResponse, error) {
-	reqCategory := &category.UpdateCategoryRequest{
+	reqCategory := category.UpdateCategoryRequest{
 		ID:       uint(req.Id),
 		Name:     req.Name,
 		FilePath: req.FilePath,
@@ -114,7 +114,7 @@ func (h *categoryHandleGrpc) UpdateCategory(ctx context.Context, req *pb.UpdateC
 		return nil, status.Errorf(codes.InvalidArgument, "Validation error: %s", err)
 	}
 
-	res, err := h.category.UpdateCategory(reqCategory)
+	res, err := h.category.UpdateCategory(&reqCategory)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "Internal error: %s", err.Error())
 	}

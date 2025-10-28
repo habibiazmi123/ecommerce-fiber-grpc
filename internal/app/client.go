@@ -7,8 +7,10 @@ import (
 	"syscall"
 
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/handler/api"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/auth"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/dotenv"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/logger"
+	"github.com/spf13/viper"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -23,19 +25,24 @@ func RunClient() {
 
 	err := dotenv.Viper()
 	if err != nil {
-		logger.Error("Failed to load .env")
+		logger.Fatal("Failed to load .env")
 	}
 
 	conn, err := grpc.NewClient(*addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		logger.Error("Failed to connect to server", zap.Error(err))
+		logger.Fatal("Failed to connect to server", zap.Error(err))
 	}
 
-	handler := api.NewHandlerApi(conn)
+	token, err := auth.NewManager(viper.GetString("JWT_SECRET"))
+	if err != nil {
+		logger.Fatal("Failed to create token manage")
+	}
+
+	handler := api.NewHandlerApi(conn, token)
 
 	go func() {
 		if err := handler.Init().Listen(":3000"); err != nil {
-			logger.Error("Failed server error", zap.Error(err))
+			logger.Fatal("Failed server error", zap.Error(err))
 		}
 	}()
 

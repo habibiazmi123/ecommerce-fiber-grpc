@@ -3,17 +3,23 @@ package service
 import (
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/mapper"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/repository"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/auth"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/hashing"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
 )
 
 type Service struct {
 	Category CategoryService
+	Auth     AuthService
+	User     UserService
 }
 
 type Deps struct {
 	Repository *repository.Repositories
 	Mapper     mapper.Mapper
 	Minio      minio.MyMinio
+	Hashing    hashing.Hashing
+	Token      auth.TokenManager
 }
 
 func NewService(deps Deps) *Service {
@@ -22,6 +28,16 @@ func NewService(deps Deps) *Service {
 			deps.Repository.Category,
 			deps.Mapper.CategoryMapper,
 			deps.Minio,
+		),
+		Auth: NewAuthService(
+			deps.Repository.User,
+			deps.Hashing,
+			deps.Mapper.UserMapper,
+			deps.Token,
+		),
+		User: NewUserService(
+			deps.Repository.User,
+			deps.Mapper.UserMapper,
 		),
 	}
 }

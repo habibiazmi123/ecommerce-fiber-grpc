@@ -2,7 +2,7 @@ package response
 
 type ErrorMessage struct {
 	StatusCode int         `json:"statusCode"`
-	Message    string      `json:"message"`
+	Message    string      `json:"message,omitempty"`
 	Error      bool        `json:"error"`
-	Errors     interface{} `json:"errors,omitempty"`
+	Messages   interface{} `json:"messages,omitempty"`
 }
