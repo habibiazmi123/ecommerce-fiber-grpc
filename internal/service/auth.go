@@ -32,7 +32,7 @@ func NewAuthService(user repository.UserRepository, hashing hashing.Hashing, map
 func (s *authService) Register(input *auth.RegisterRequest) (*userResponse.UserResponse, error) {
 	existingUser, _ := s.user.GetUserByEmail(input.Email)
 	if existingUser != nil {
-		return nil, errors.New("Email already taken")
+		return nil, errors.New("email already taken")
 	}
 
 	hashing, err := s.hashing.HashPassword(input.Password)
@@ -87,17 +87,17 @@ func (s *authService) Login(input *auth.LoginRequest) (*response.Token, error) {
 func (s *authService) RefreshToken(input auth.RefreshTokenRequest) (*response.Token, error) {
 	res, err := s.token.ValidateToken(input.RefreshToken)
 	if err != nil {
-		return nil, errors.New("Invalid refresh token")
+		return nil, errors.New("invalid refresh token")
 	}
 
 	id, err := strconv.Atoi(res)
 	if err != nil {
-		return nil, errors.New("Invalid refresh token")
+		return nil, errors.New("invalid refresh token")
 	}
 
 	user, err := s.user.FindById(uint(id))
 	if err != nil {
-		return nil, errors.New("Invalid refresh token")
+		return nil, errors.New("invalid refresh token")
 	}
 
 	accessToken, err := s.createAccessToken(int(user.ID), user.Name, user.Email)

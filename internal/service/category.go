@@ -3,7 +3,6 @@ package service
 import (
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/request/category"
 	categoryRes "github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/response/category"
-	categoryResponse "github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/response/category"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/mapper"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/repository"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
@@ -56,7 +55,7 @@ func (s *categoryService) GetCategory(id uint) (*categoryRes.CategoryResponse, e
 	return response, nil
 }
 
-func (s *categoryService) GetCategoryBySlug(slug string) (*categoryResponse.CategoryResponse, error) {
+func (s *categoryService) GetCategoryBySlug(slug string) (*categoryRes.CategoryResponse, error) {
 	res, err := s.repository.FindBySlug(slug)
 	if err != nil {
 		return nil, err

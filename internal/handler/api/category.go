@@ -6,6 +6,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/request/category"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/response"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/middleware"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/pb"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
 )
@@ -28,7 +29,7 @@ func NewCategoryHandleApi(client pb.CategoryServiceClient, minio minio.MyMinio, 
 	routerCategory.Get("/:id", api.handleCategory)
 	routerCategory.Get("/slug/:slug", api.handleCategorySlug)
 
-	// routerCategory.Use(middleware.Protector())
+	routerCategory.Use(middleware.Protector())
 
 	routerCategory.Post("/", api.handleCategoryCreate)
 	routerCategory.Put("/:id", api.handleCategoryUpdate)
@@ -107,15 +108,7 @@ func (h *categoryHandleApi) handleCategorySlug(c *fiber.Ctx) error {
 func (h *categoryHandleApi) handleCategoryCreate(c *fiber.Ctx) error {
 	var body category.CreateCategoryRequest
 
-	if err := body.Validate(); err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{
-			Error:      true,
-			Messages:   err,
-			StatusCode: fiber.StatusBadRequest,
-		})
-	}
-
-	name := c.FormValue("name")
+	body.Name = c.FormValue("name")
 
 	file, err := c.FormFile("image_category")
 	if err != nil {
@@ -146,10 +139,19 @@ func (h *categoryHandleApi) handleCategoryCreate(c *fiber.Ctx) error {
 			},
 		)
 	}
+	body.FilePath = filePath
+
+	if err := body.Validate(); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{
+			Error:      true,
+			Messages:   err,
+			StatusCode: fiber.StatusBadRequest,
+		})
+	}
 
 	res, err := h.client.CreateCategory(c.Context(), &pb.CreateCategoryRequest{
-		Name:     name,
-		FilePath: filePath,
+		Name:     body.Name,
+		FilePath: body.FilePath,
 	})
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(response.ErrorMessage{

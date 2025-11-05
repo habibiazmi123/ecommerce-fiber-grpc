@@ -23,7 +23,7 @@ func init() {
 	validate = validator.New()
 
 	validate.RegisterTagNameFunc(func(field reflect.StructField) string {
-		name := field.Tag.Get("form")
+		name := field.Tag.Get("json")
 		if name == "" {
 			return field.Name
 		}

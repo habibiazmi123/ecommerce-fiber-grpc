@@ -39,7 +39,7 @@ func (r *userRepository) Create(request *auth.RegisterRequest) (*models.User, er
 	user.Password = request.Password
 
 	if err := r.db.Create(&user).Error; err != nil {
-		return nil, errors.New("Failed to create user")
+		return nil, errors.New("failed to create user")
 	}
 
 	return &user, nil
@@ -50,7 +50,7 @@ func (r *userRepository) FindById(id uint) (*models.User, error) {
 
 	if err := r.db.Find(&user, "id = ?", id).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, errors.New("User not found")
+			return nil, errors.New("user not found")
 		}
 		return nil, err
 	}
@@ -82,7 +82,7 @@ func (r *userRepository) Update(updateUser *user.UpdateUserRequest) (*models.Use
 	user.Password = updateUser.Password
 
 	if err := r.db.Updates(&user).Error; err != nil {
-		return nil, errors.New("Failed to update user")
+		return nil, errors.New("failed to update user")
 	}
 
 	return user, nil
@@ -95,7 +95,7 @@ func (r *userRepository) Delete(id uint) (*models.User, error) {
 	}
 
 	if err := r.db.Delete(&user).Error; err != nil {
-		return nil, errors.New("Failed to delete user")
+		return nil, errors.New("failed to delete user")
 	}
 
 	return user, nil

@@ -70,10 +70,16 @@ func RunServer() {
 	handleCategory := gapi.NewCategoryHandleGrpc(server.Category)
 	handleAuth := gapi.NewAuthHandlerGrpc(server.Auth)
 	handleUser := gapi.NewUserHandleGrpc(server.User)
+	handleProduct := gapi.NewProductHandleGrpc(server.Product)
+	handleReview := gapi.NewReviewHandleGrpc(server.Review)
+	handleOrder := gapi.NewOrderHandleGrpc(server.Order)
 
 	pb.RegisterCategoryServiceServer(grpcServer, handleCategory)
 	pb.RegisterAuthServiceServer(grpcServer, handleAuth)
 	pb.RegisterUserServiceServer(grpcServer, handleUser)
+	pb.RegisterProductServiceServer(grpcServer, handleProduct)
+	pb.RegisterReviewServiceServer(grpcServer, handleReview)
+	pb.RegisterOrderServiceServer(grpcServer, handleOrder)
 
 	logger.Info(fmt.Sprintf("Server running on port %d", *port))
 

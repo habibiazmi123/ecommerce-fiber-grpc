@@ -2,17 +2,15 @@ package models
 
 import "gorm.io/gorm"
 
-type Product struct {
+type Cart struct {
 	gorm.Model
-	Name         string   `json:"name"`
-	CategoryID   uint     `json:"category_id"`
-	Category     Category `json:"category"`
-	Description  string   `json:"description"`
-	Price        int      `json:"price"`
-	CountInStock int      `json:"count_in_stock"`
-	Brand        string   `json:"brand"`
-	Weight       int      `json:"weight"`
-	Rating       float64  `json:"rating"`
-	SlugProduct  string   `json:"slug_product"`
-	ImageProduct string   `json:"image_product"`
+	Name      string  `json:"name"`
+	Price     string  `json:"price"`
+	Image     string  `json:"image"`
+	Quantity  int     `json:"quantity"`
+	Weight    int     `json:"weight"`
+	UserID    uint    `json:"user_id"`
+	User      User    `json:"user"`
+	ProductID uint    `json:"product_id"`
+	Product   Product `json:"product"`
 }

@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "github.com/habibiazmi123/ecommerce-fiber-grpc/internal/pb";
+
+import "user.proto";
+
+message Review {
+  int32 id = 1;
+  string name = 2;
+  string comment = 3;
+  int32 rating = 4;
+  User user = 5;
+  string sentiment = 6;
+  int32 product_id = 7;
+}
+
+message GetReviewsRequest {
+  string search = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+message ReviewResponse {
+  Review review = 1;
+}
+
+message ReviewsResponse {
+  repeated Review reviews = 1;
+}
+
+message CreateReviewRequest {
+  string name = 1;
+  string comment = 2;
+  int32 rating = 3;
+  int32 user_id = 4;
+  int32 product_id = 5;
+}
+
+message ReviewRequest {
+  int32 id = 1;
+}
+
+service ReviewService{
+  rpc GetReviews(GetReviewsRequest) returns (ReviewsResponse);
+  rpc CreateReview(CreateReviewRequest) returns (ReviewResponse);
+  rpc GetReview(ReviewRequest) returns (ReviewResponse);
+}

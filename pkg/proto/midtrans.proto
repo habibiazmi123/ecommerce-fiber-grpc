@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "github.com/habibiazmi123/ecommerce-fiber-grpc/internal/pb";
+
+message CreateMidtransRequest {
+  int32 gross_amount = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}
+
+message SnapResponse {
+  string token = 1;
+  string redirect_url = 2;
+  string status_code = 3;
+  repeated string error_messages = 4;
+}
+
+service MidtransService{
+  rpc CreateTransaction(CreateMidtransRequest) returns (SnapResponse);
+}

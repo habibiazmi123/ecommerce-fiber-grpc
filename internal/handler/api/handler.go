@@ -17,10 +17,11 @@ type HandlerApi struct {
 	auth         pb.AuthServiceClient
 	user         pb.UserServiceClient
 	category     pb.CategoryServiceClient
-	// product      pb.ProductServiceClient
-	// midtrans     pb.MidtransServiceClient
+	product      pb.ProductServiceClient
+	order        pb.OrderServiceClient
+	midtrans     pb.MidtransServiceClient
 	// rajaongkir   pb.RajaOngkirServiceClient
-	// review       pb.ReviewServiceClient
+	review pb.ReviewServiceClient
 	// slider       pb.SliderServiceClient
 }
 
@@ -28,10 +29,11 @@ func NewHandlerApi(conn *grpc.ClientConn, token auth.TokenManager) *HandlerApi {
 	clientAuth := pb.NewAuthServiceClient(conn)
 	clientUser := pb.NewUserServiceClient(conn)
 	clientCategory := pb.NewCategoryServiceClient(conn)
-	// clientProduct := pb.NewProductServiceClient(conn)
-	// clientMidtrans := pb.NewMidtransServiceClient(conn)
+	clientProduct := pb.NewProductServiceClient(conn)
+	clientOrder := pb.NewOrderServiceClient(conn)
+	clientMidtrans := pb.NewMidtransServiceClient(conn)
 	// clientRajaongkir := pb.NewRajaOngkirServiceClient(conn)
-	// clientReview := pb.NewReviewServiceClient(conn)
+	clientReview := pb.NewReviewServiceClient(conn)
 	// clientSlider := pb.NewSliderServiceClient(conn)
 
 	myMinio := minio.NewMyMinio()
@@ -41,11 +43,12 @@ func NewHandlerApi(conn *grpc.ClientConn, token auth.TokenManager) *HandlerApi {
 		auth:         clientAuth,
 		user:         clientUser,
 		category:     clientCategory,
-		// product:      clientProduct,
-		minio: *myMinio,
-		// midtrans:     clientMidtrans,
+		product:      clientProduct,
+		order:        clientOrder,
+		minio:        *myMinio,
+		midtrans:     clientMidtrans,
 		// rajaongkir:   clientRajaongkir,
-		// review:       clientReview,
+		review: clientReview,
 		// slider:       clientSlider,
 	}
 }
@@ -85,9 +88,10 @@ func (h *HandlerApi) initApi(router *fiber.App) {
 	NewAuthHandleApi(h.auth, router)
 	NewUserHandleApi(h.user, router)
 	NewCategoryHandleApi(h.category, h.minio, router)
-	// NewProductHandleApi(h.product, h.cloudinary, router)
-	// NewMidtransHandleApi(h.midtrans, router)
+	NewProductHandleApi(h.product, h.minio, router)
+	NewOrderHandleApi(h.order, h.tokenManager, router)
+	NewMidtransHandleApi(h.midtrans, router)
 	// NewRajaOngkirHandleApi(h.rajaongkir, router)
-	// NewReviewHandleApi(h.review, router)
+	NewReviewHandleApi(h.review, router)
 	// NewSliderHandleApi(h.slider, h.cloudinary, router)
 }

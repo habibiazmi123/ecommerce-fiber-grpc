@@ -54,7 +54,7 @@ func (s *userService) GetUser(id uint) (*userResponse.UserResponse, error) {
 }
 
 func (s *userService) UpdateUser(request *user.UpdateUserRequest) (*userResponse.UserResponse, error) {
-	res, err := s.repository.FindById(request.ID)
+	_, err := s.repository.FindById(request.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -65,7 +65,7 @@ func (s *userService) UpdateUser(request *user.UpdateUserRequest) (*userResponse
 		Password: request.Password,
 	}
 
-	res, err = s.repository.Update(&updateReq)
+	res, err := s.repository.Update(&updateReq)
 	if err != nil {
 		return nil, err
 	}

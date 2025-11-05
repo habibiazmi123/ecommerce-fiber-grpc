@@ -27,17 +27,22 @@ func NewClient() (*gorm.DB, error) {
 		Logger: gormLog.Default.LogMode(gormLog.Info),
 	})
 	if err != nil {
-		return nil, fmt.Errorf("Failed error connect to database")
+		return nil, fmt.Errorf("failed error connect to database")
 	}
 
 	err = db.AutoMigrate(
 		&models.Category{},
 		&models.User{},
+		&models.Product{},
+		&models.Review{},
+		&models.Order{},
+		&models.OrderItems{},
+		&models.ShippingAddress{},
 	)
 
 	if err != nil {
 		logger.Error("Connecting database: ", zap.Error(err))
-		return nil, fmt.Errorf("Failed migration to database")
+		return nil, fmt.Errorf("failed migration to database")
 	}
 
 	return db, nil

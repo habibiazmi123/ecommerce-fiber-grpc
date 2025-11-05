@@ -12,6 +12,9 @@ type Service struct {
 	Category CategoryService
 	Auth     AuthService
 	User     UserService
+	Product  ProductService
+	Review   ReviewService
+	Order    OrderService
 }
 
 type Deps struct {
@@ -38,6 +41,18 @@ func NewService(deps Deps) *Service {
 		User: NewUserService(
 			deps.Repository.User,
 			deps.Mapper.UserMapper,
+		),
+		Product: NewProductService(
+			deps.Repository.Product,
+			deps.Mapper.ProductMapper,
+		),
+		Review: NewReviewService(
+			deps.Repository.Review,
+			deps.Mapper.ReviewMapper,
+		),
+		Order: NewOrderService(
+			deps.Repository.Order,
+			deps.Mapper.OrderMapper,
 		),
 	}
 }

@@ -7,8 +7,6 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/logger"
-	"go.uber.org/zap"
 )
 
 type JwtCustomClaims struct {
@@ -28,7 +26,7 @@ type Manager struct {
 
 func NewManager(signingKey string) (*Manager, error) {
 	if signingKey == "" {
-		return nil, errors.New("Empty signing key")
+		return nil, errors.New("empty signing key")
 	}
 
 	return &Manager{signingKey: signingKey}, nil
@@ -55,7 +53,7 @@ func (m *Manager) NewJwtToken(id int, Name string, Email string, audience string
 func (m *Manager) ValidateToken(accessToken string) (string, error) {
 	token, err := jwt.Parse(accessToken, func(token *jwt.Token) (interface{}, error) {
 		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
-			return nil, fmt.Errorf("Unexpected signing method: %v", token.Header["alg"])
+			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 		}
 
 		return []byte(m.signingKey), nil
@@ -66,15 +64,13 @@ func (m *Manager) ValidateToken(accessToken string) (string, error) {
 
 	claims, ok := token.Claims.(jwt.MapClaims)
 	if !ok || !token.Valid {
-		return "", errors.New("Invalid token")
+		return "", errors.New("invalid token")
 	}
 
 	subject, ok := claims["sub"].(string)
 	if !ok {
-		return "", errors.New("Subject claims not found or not as string")
+		return "", errors.New("subject claims not found or not as string")
 	}
-
-	logger.Info("Subject: ", zap.String("ID", subject))
 
 	return subject, nil
 }

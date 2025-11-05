@@ -34,7 +34,7 @@ func (r *categoryRepository) Create(request *category.CreateCategoryRequest) (*m
 	var category models.Category
 
 	if err := r.db.Where("LOWER(TRIM(name)) = ?", utils.SanitizeInput(request.Name)).First(&category).Error; err == nil {
-		return &category, errors.New("Category it's already exists")
+		return &category, errors.New("category it's already exists")
 	}
 
 	slugCategory := slug.Make(request.Name)
@@ -55,7 +55,7 @@ func (r *categoryRepository) FindById(id uint) (*models.Category, error) {
 
 	if err := r.db.First(&category, "id = ?", id).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, errors.New("Category not found")
+			return nil, errors.New("category not found")
 		}
 		return nil, err
 	}
@@ -68,7 +68,7 @@ func (r *categoryRepository) FindBySlug(slug string) (*models.Category, error) {
 
 	if err := r.db.Where("slug_category", slug).First(&category).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, errors.New("Category not found")
+			return nil, errors.New("category not found")
 		}
 		return nil, err
 	}
@@ -92,7 +92,7 @@ func (r *categoryRepository) Update(request *category.UpdateCategoryRequest) (*m
 	}
 
 	if err := r.db.Updates(&category).Error; err != nil {
-		return nil, errors.New("Failed to update category")
+		return nil, errors.New("failed to update category")
 	}
 
 	return category, nil
@@ -105,7 +105,7 @@ func (r *categoryRepository) Delete(id uint) (*models.Category, error) {
 	}
 
 	if err := r.db.Delete(&category).Error; err != nil {
-		return nil, errors.New("Failed to delete category")
+		return nil, errors.New("failed to delete category")
 	}
 
 	return category, nil

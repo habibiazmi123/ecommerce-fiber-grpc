@@ -7,6 +7,7 @@ import (
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/request/auth"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/request/user"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/domain/response"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/middleware"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/pb"
 )
 
@@ -22,11 +23,10 @@ func NewUserHandleApi(client pb.UserServiceClient, router *fiber.App) {
 
 	routerUser := router.Group("/api/user")
 
+	routerUser.Use(middleware.Protector())
+
 	routerUser.Get("/", api.handleUsers)
 	routerUser.Get("/:id", api.handleUser)
-
-	// routerUser.Use(middleware.Protector())
-
 	routerUser.Post("/", api.handleUserCreate)
 	routerUser.Put("/:id", api.handleUserUpdate)
 	routerUser.Delete("/:id", api.handleUserDelete)
