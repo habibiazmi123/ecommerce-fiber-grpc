@@ -90,9 +90,8 @@ func (h *orderHandleApi) handleOrderCreate(c *fiber.Ctx) error {
 
 	for _, item := range req.CartItems {
 		cartItems = append(cartItems, &pb.CartItemRequest{
-			Name:     item.Name,
-			Quantity: int32(item.Quantity),
-			Price:    int32(item.Price),
+			ProductId: int32(item.ProductID),
+			Quantity:  int32(item.Quantity),
 		})
 	}
 

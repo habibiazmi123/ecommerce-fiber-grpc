@@ -3,9 +3,8 @@ package order
 import "github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/validation"
 
 type CartItemRequest struct {
-	Name     string `json:"name"`
-	Quantity int    `json:"quantity"`
-	Price    int    `json:"price"`
+	ProductID uint `json:"product_id"`
+	Quantity  int  `json:"quantity"`
 }
 
 type ShippingAddressRequest struct {

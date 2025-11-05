@@ -15,6 +15,7 @@ import (
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/dotenv"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/hashing"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/logger"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/midtrans"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
 	"github.com/spf13/viper"
 	"go.uber.org/zap"
@@ -57,12 +58,15 @@ func RunServer() {
 		Minio: minioClient,
 	})
 
+	snapClient := midtrans.NewSnapClient()
+
 	server := service.NewService(service.Deps{
 		Repository: repository,
 		Mapper:     *mapper,
 		Minio:      *minioClient,
 		Hashing:    *hash,
 		Token:      token,
+		Snap:       snapClient,
 	})
 
 	grpcServer := grpc.NewServer()
@@ -73,6 +77,7 @@ func RunServer() {
 	handleProduct := gapi.NewProductHandleGrpc(server.Product)
 	handleReview := gapi.NewReviewHandleGrpc(server.Review)
 	handleOrder := gapi.NewOrderHandleGrpc(server.Order)
+	handleMidtrans := gapi.NewMidtransHandleGrpc(server.Midtrans)
 
 	pb.RegisterCategoryServiceServer(grpcServer, handleCategory)
 	pb.RegisterAuthServiceServer(grpcServer, handleAuth)
@@ -80,6 +85,7 @@ func RunServer() {
 	pb.RegisterProductServiceServer(grpcServer, handleProduct)
 	pb.RegisterReviewServiceServer(grpcServer, handleReview)
 	pb.RegisterOrderServiceServer(grpcServer, handleOrder)
+	pb.RegisterMidtransServiceServer(grpcServer, handleMidtrans)
 
 	logger.Info(fmt.Sprintf("Server running on port %d", *port))
 

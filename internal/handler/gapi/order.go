@@ -43,9 +43,8 @@ func (h *orderHandleGrpc) CreateOrder(ctx context.Context, req *pb.CreateOrderRe
 
 	for _, item := range req.CartItems {
 		createRequest.CartItems = append(createRequest.CartItems, order.CartItemRequest{
-			Name:     item.Name,
-			Quantity: int(item.Quantity),
-			Price:    int(item.Price),
+			ProductID: uint(item.ProductId),
+			Quantity:  int(item.Quantity),
 		})
 	}
 

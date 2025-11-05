@@ -492,9 +492,8 @@ func (x *ShippingAddressResponse) GetCity() string {
 
 type CartItemRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	ProductId     int32                  `protobuf:"varint,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
 	Quantity      int32                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	Price         int32                  `protobuf:"varint,3,opt,name=price,proto3" json:"price,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -529,23 +528,16 @@ func (*CartItemRequest) Descriptor() ([]byte, []int) {
 	return file_order_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *CartItemRequest) GetName() string {
+func (x *CartItemRequest) GetProductId() int32 {
 	if x != nil {
-		return x.Name
+		return x.ProductId
 	}
-	return ""
+	return 0
 }
 
 func (x *CartItemRequest) GetQuantity() int32 {
 	if x != nil {
 		return x.Quantity
-	}
-	return 0
-}
-
-func (x *CartItemRequest) GetPrice() int32 {
-	if x != nil {
-		return x.Price
 	}
 	return 0
 }
@@ -829,11 +821,11 @@ const file_order_proto_rawDesc = "" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x1a\n" +
 	"\bprovince\x18\x03 \x01(\tR\bprovince\x12\x18\n" +
 	"\acountry\x18\x04 \x01(\tR\acountry\x12\x12\n" +
-	"\x04city\x18\x05 \x01(\tR\x04city\"W\n" +
-	"\x0fCartItemRequest\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
-	"\bquantity\x18\x02 \x01(\x05R\bquantity\x12\x14\n" +
-	"\x05price\x18\x03 \x01(\x05R\x05price\"|\n" +
+	"\x04city\x18\x05 \x01(\tR\x04city\"L\n" +
+	"\x0fCartItemRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\x05R\tproductId\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x05R\bquantity\"|\n" +
 	"\x16ShippingAddressRequest\x12\x18\n" +
 	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x1a\n" +
 	"\bprovince\x18\x02 \x01(\tR\bprovince\x12\x12\n" +

@@ -5,6 +5,7 @@ import (
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/internal/repository"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/auth"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/hashing"
+	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/midtrans"
 	"github.com/habibiazmi123/ecommerce-fiber-grpc/pkg/minio"
 )
 
@@ -15,6 +16,7 @@ type Service struct {
 	Product  ProductService
 	Review   ReviewService
 	Order    OrderService
+	Midtrans MidtransService
 }
 
 type Deps struct {
@@ -23,6 +25,7 @@ type Deps struct {
 	Minio      minio.MyMinio
 	Hashing    hashing.Hashing
 	Token      auth.TokenManager
+	Snap       *midtrans.SnapClient
 }
 
 func NewService(deps Deps) *Service {
@@ -53,6 +56,9 @@ func NewService(deps Deps) *Service {
 		Order: NewOrderService(
 			deps.Repository.Order,
 			deps.Mapper.OrderMapper,
+		),
+		Midtrans: NewMidtransService(
+			deps.Snap,
 		),
 	}
 }

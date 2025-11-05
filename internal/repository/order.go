@@ -42,7 +42,7 @@ func (r *orderRepository) Create(request *order.CreateOrderRequest) (*models.Ord
 		return nil, errors.New("error convert string to int")
 	}
 
-	if err := r.db.First(&userModel, request.UserID).Error; err != nil {
+	if err := tx.First(&userModel, request.UserID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, errors.New("user not found")
 		}
@@ -81,10 +81,16 @@ func (r *orderRepository) Create(request *order.CreateOrderRequest) (*models.Ord
 	}
 
 	for _, item := range request.CartItems {
+		var product models.Product
+		if err := tx.First(&product, item.ProductID).Error; err != nil {
+			tx.Rollback()
+			return nil, fmt.Errorf("product id %d not found", item.ProductID)
+		}
+
 		orderItem := models.OrderItems{
-			Name:     item.Name,
+			Name:     product.Name,
 			Quantity: item.Quantity,
-			Price:    item.Price,
+			Price:    product.Price,
 			OrderID:  orderCreate.ID,
 		}
 
